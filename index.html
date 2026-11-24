@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>권민혁 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Russo+One&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#222; --ink2:#555; --ink3:#888; --orange:#f05a28; --yellow:#f8c51c; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { margin:0; color:var(--ink); font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif; line-height:1.65; word-break:keep-all; }
+  a { color:inherit; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+
+  header { position:fixed; inset:0 0 auto 0; z-index:20; color:#fff; transition:.2s; }
+  header.solid { background:#fff; color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.12); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; height:64px; }
+  header .logo { font-size:22px; font-weight:800; text-decoration:none; }
+  header nav { display:flex; gap:26px; font-weight:700; font-size:15.5px; }
+  header nav a { text-decoration:none; opacity:.85; }
+  header nav a:hover { opacity:1; color:var(--orange); }
+
+  .hero { min-height:600px; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff;
+    background:
+      linear-gradient(rgba(70,55,45,.78), rgba(70,55,45,.78)),
+      repeating-linear-gradient(45deg, #6b5647 0 18px, #75604f 18px 36px); }
+  .hero h1 { font-family:"Black Han Sans","Pretendard Variable",sans-serif; font-weight:400; font-size:clamp(38px,5.6vw,58px); line-height:1.35; margin:0; letter-spacing:.01em; }
+  .hero hr { width:56px; border:0; border-top:3px solid var(--orange); margin:30px auto; }
+  .hero p { font-size:18px; margin:0 0 34px; line-height:1.7; opacity:.95; }
+  .btn { display:inline-block; background:var(--orange); color:#fff; padding:12px 26px; border-radius:999px; text-decoration:none; font-weight:700; font-size:15px; }
+
+  section { padding:96px 0; }
+  .title { text-align:center; margin:0 0 56px; }
+  .title h2 { display:inline-block; font-family:"Russo One","Black Han Sans",sans-serif; font-weight:400; font-size:clamp(34px,4.4vw,50px);
+    margin:0; padding-bottom:6px; border-bottom:1px solid currentColor; letter-spacing:.01em; }
+  .title h2::before { content:"🔗"; font-size:.6em; margin-right:12px; filter:grayscale(1); vertical-align:middle; }
+
+  /* about */
+  .about-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:44px 24px; max-width:900px; margin:0 auto; }
+  .about-grid div { display:flex; gap:14px; align-items:flex-start; }
+  .about-grid svg { flex:none; width:34px; height:34px; }
+  .about-grid b { display:block; font-size:19px; }
+  .about-grid span { color:var(--ink2); font-size:15px; }
+
+  /* skills */
+  #skills { background:var(--yellow); }
+  .skill-box { background:#fdf3d0; border-radius:18px; padding:30px 34px; box-shadow:0 8px 18px rgba(0,0,0,.08); }
+  .skill-row { display:grid; grid-template-columns:200px 1fr; gap:16px; padding:12px 0; align-items:start; }
+  .skill-row h3 { margin:0; font-size:17px; display:flex; align-items:center; gap:10px; }
+  .skill-row h3 i { width:30px; height:30px; border-radius:8px; background:#3a3a3a; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .skill-row h3 svg { width:18px; height:18px; fill:none; stroke:#f8c51c; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .badges { display:flex; flex-wrap:wrap; gap:7px; }
+  .b { color:#fff; font-size:14px; padding:3px 11px; border-radius:6px; font-weight:500; }
+
+  /* archiving */
+  #archiving { background:#222; color:#fff; }
+  .arch-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .arch-card { background:#f4f4f4; color:var(--ink); border-radius:18px; padding:30px; text-decoration:none; display:block; transition:transform .15s; }
+  .arch-card:hover { transform:translateY(-3px); }
+  .arch-card b { font-size:22px; display:block; margin-bottom:4px; }
+  .arch-card span { color:var(--ink3); font-size:14px; }
+  .arch-card p { margin:14px 0 0; font-size:15px; color:var(--ink2); }
+
+  /* projects */
+  #projects { background:#f4f4f4; }
+  .proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .card { background:#fff; border-radius:18px; padding:30px; box-shadow:0 4px 14px rgba(0,0,0,.08); display:flex; flex-direction:column; }
+  .chip { align-self:flex-start; background:#e94040; color:#fff; font-weight:800; font-size:17px; padding:5px 13px; border-radius:8px; }
+  .chip.blue { background:#2f6fde; } .chip.green { background:#1f9d6b; } .chip.purple { background:#7c4ddb; }
+  .date { color:var(--ink3); font-size:14px; margin:10px 0 0; padding-bottom:12px; border-bottom:1px solid #e3e3e3; }
+  .card h3 { font-size:17.5px; margin:14px 0 8px; }
+  .card ul { margin:0 0 14px; padding-left:20px; font-size:15px; color:#333; flex:1; }
+  .card li { margin-bottom:5px; }
+  .card .award { color:#e94040; font-weight:700; font-size:14px; margin:-4px 0 10px; }
+  .url { border-left:3px solid #2f6fde; padding-left:12px; font-size:14.5px; margin-bottom:12px; }
+  .url a { color:#2f6fde; text-decoration:none; }
+  .stack { font-size:14px; color:var(--ink2); margin-bottom:16px; }
+  .stack b { color:var(--ink); margin-right:6px; }
+  .readme { align-self:flex-start; border:1px solid #333; padding:6px 16px; border-radius:6px; text-decoration:none; font-size:14px; font-weight:700; background:#fff; color:#222; cursor:pointer; font-family:inherit; }
+  .readme:hover { background:#222; color:#fff; }
+
+  /* career */
+  .career { display:grid; grid-template-columns:260px 1fr; gap:40px; background:#fff; border-radius:18px; padding:40px; box-shadow:0 4px 14px rgba(0,0,0,.08); margin-bottom:28px; }
+  .career h3 { font-size:26px; margin:0 0 6px; }
+  .career .period { color:var(--ink3); font-size:15px; }
+  .career .quote { margin:16px 0 0; color:var(--ink2); font-size:15px; }
+  .career .roles { display:flex; gap:6px; flex-wrap:wrap; margin-top:16px; }
+  .career .roles span { background:#333; color:#fff; font-size:13px; padding:3px 10px; border-radius:6px; }
+  .works { border-left:2px solid #e3e3e3; padding-left:28px; }
+  .work { margin-bottom:24px; position:relative; }
+  .work::before { content:""; position:absolute; left:-35px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--orange); }
+  .work h4 { margin:0; font-size:17px; }
+  .work .p { color:var(--ink3); font-size:14px; }
+  .work p { margin:4px 0 0; font-size:15px; color:var(--ink2); }
+
+
+  /* modal */
+  dialog { border:0; border-radius:18px; padding:0; width:min(860px, calc(100% - 32px)); max-height:calc(100vh - 48px); box-shadow:0 20px 60px rgba(0,0,0,.3); color:var(--ink); }
+  dialog::backdrop { background:rgba(0,0,0,.55); }
+  .m-head { position:sticky; top:0; background:#fff; padding:26px 32px 18px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; z-index:1; }
+  .m-head h2 { margin:8px 0 2px; font-size:26px; }
+  .m-head .sub { color:var(--ink3); font-size:14px; }
+  .m-close { border:0; background:#f1f1f1; width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; flex:none; }
+  .m-body { padding:24px 32px 34px; font-size:15.5px; }
+  .m-body h3 { font-size:18px; margin:30px 0 10px; padding-left:10px; border-left:4px solid var(--orange); }
+  .m-body h3:first-child { margin-top:0; }
+  .m-body p { margin:0 0 10px; color:#333; }
+  .m-body ul { margin:0 0 10px; padding-left:20px; color:#333; }
+  .m-body li { margin-bottom:6px; }
+  .ts { border:1px solid #e6e6e6; border-radius:12px; padding:18px 20px; margin-bottom:12px; }
+  .ts h4 { margin:0 0 8px; font-size:16.5px; }
+  .ts p { margin:4px 0; font-size:15px; }
+  .ts .k { display:inline-block; min-width:40px; font-weight:700; color:var(--orange); }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:14px; margin:4px 0 6px; }
+  .flow span { border:1px solid #ddd; border-radius:8px; padding:6px 12px; background:#fafafa; }
+  .flow span.me { border:2px solid var(--orange); background:#fff3ee; font-weight:700; }
+  .flow em { font-style:normal; color:#aaa; }
+  .m-links a { display:inline-block; margin:6px 10px 0 0; color:#2f6fde; text-decoration:none; font-weight:600; font-size:14.5px; }
+
+  footer { background:#222; color:#bbb; text-align:center; padding:40px 0; font-size:14px; }
+  footer a { color:#fff; }
+
+  @media (max-width:860px) {
+    .arch-grid { grid-template-columns:1fr; }
+    header nav { display:none; }
+    .about-grid { grid-template-columns:1fr 1fr; }
+    .skill-row { grid-template-columns:1fr; gap:8px; }
+    .arch-grid, .proj-grid { grid-template-columns:1fr; }
+    .m-head, .m-body { padding-left:20px; padding-right:20px; }
+    .career { grid-template-columns:1fr; padding:28px; gap:24px; }
+  }
+  @media (max-width:520px) { .about-grid { grid-template-columns:1fr; } .skill-box { padding:22px; } }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top">MH's Portfolio</a>
+    <nav>
+      <a href="#about">About me</a>
+      <a href="#skills">Skills</a>
+      <a href="#archiving">Archiving</a>
+      <a href="#projects">Projects</a>
+      <a href="#career">Career</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div>
+    <h1>- 권민혁 -<br />백엔드 개발자 포트폴리오</h1>
+    <hr />
+    <p>안녕하세요.<br />5년 동안 LG 계열사 시스템을 다뤄 온<br />백엔드 개발자 권민혁입니다.</p>
+    <a class="btn" href="#about">더 알아보기 ↓</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="title"><h2>ABOUT ME</h2></div>
+    <div class="about-grid">
+      <div><svg viewBox="0 0 24 24" fill="#333"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/></svg><span><b>이름</b>권민혁</span></div>
+      <div><svg viewBox="0 0 24 24" fill="#333"><path d="M20 6H16V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM10 4h4v2h-4V4z"/></svg><span><b>경력</b>5년 (SI/SM)<br />사원 4년 · 선임 1년</span></div>
+      <div><svg viewBox="0 0 24 24" fill="#333"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span><b>이메일</b>k509626@gmail.com</span></div>
+      <div><svg viewBox="0 0 24 24" fill="#333"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2v4L12 20l6-3.8v-4L12 16l-6-3.8z"/></svg><span><b>학력</b>인천대학교<br />(정보통신공학과)</span></div>
+      <div><svg viewBox="0 0 24 24" fill="#333"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg><span><b>자격증</b>SQLD<br />정보처리산업기사</span></div>
+      <div><svg viewBox="0 0 24 24" fill="#333"><path d="M12 2 9.2 8.3 2 9.2l5.5 4.7L5.8 21 12 17.3 18.2 21l-1.7-7.1L22 9.2l-7.2-.9L12 2z"/></svg><span><b>수상</b>내일배움캠프 심화 과정<br />최종 프로젝트 우수상</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="title"><h2>SKILLS</h2></div>
+    <div class="skill-box">
+      <div class="skill-row"><h3><i><svg viewBox="0 0 24 24"><path d="M8 3 3 12l5 9M16 3l5 9-5 9" /></svg></i>Language</h3><div class="badges"><span class="b" style="background:#c8392b">Java</span><span class="b" style="background:#336791">SQL</span></div></div>
+      <div class="skill-row"><h3><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></i>Backend</h3><div class="badges"><span class="b" style="background:#6db33f">Spring Boot</span><span class="b" style="background:#5a9a34">Spring Framework</span><span class="b" style="background:#3f7d2a">Spring Batch</span><span class="b" style="background:#2e6b1e">Spring Cloud</span><span class="b" style="background:#59666c">JPA / QueryDSL</span><span class="b" style="background:#455a64">Spring Security</span></div></div>
+      <div class="skill-row"><h3><i><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg></i>Database</h3><div class="badges"><span class="b" style="background:#336791">PostgreSQL</span><span class="b" style="background:#c74634">Oracle</span><span class="b" style="background:#003545">MariaDB</span><span class="b" style="background:#00758f">MySQL</span><span class="b" style="background:#cc0200">Flyway</span></div></div>
+      <div class="skill-row"><h3><i><svg viewBox="0 0 24 24"><path d="M3 7h13M12 3l4 4-4 4M21 17H8M12 13l-4 4 4 4"/></svg></i>Messaging · Cache</h3><div class="badges"><span class="b" style="background:#231f20">Kafka</span><span class="b" style="background:#d82c20">Redis</span></div></div>
+      <div class="skill-row"><h3><i><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg></i>DevOps</h3><div class="badges"><span class="b" style="background:#2496ed">Docker</span><span class="b" style="background:#ff9900">AWS (ECS, EC2)</span><span class="b" style="background:#d33833">Jenkins</span><span class="b" style="background:#2088ff">GitHub Actions</span></div></div>
+      <div class="skill-row"><h3><i><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg></i>Test · Monitoring</h3><div class="badges"><span class="b" style="background:#25a162">JUnit 5</span><span class="b" style="background:#291a3f">Testcontainers</span><span class="b" style="background:#7d64ff">k6</span><span class="b" style="background:#e6522c">Prometheus</span><span class="b" style="background:#f46800">Grafana</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="archiving">
+  <div class="wrap">
+    <div class="title"><h2>ARCHIVING</h2></div>
+    <div class="arch-grid">
+      <a class="arch-card" href="https://github.com/y0y00700" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/y0y00700</span><p>소스 코드 저장소</p></a>
+      <a class="arch-card" href="https://k509626.tistory.com" target="_blank" rel="noopener"><b>Blog</b><span>k509626.tistory.com</span><p>공부한 내용과 문제를 해결한 과정을 정리하는 블로그</p></a>
+      <a class="arch-card" href="https://github.com/y0y00700/algorithm" target="_blank" rel="noopener"><b>Algorithm</b><span>github.com/y0y00700/algorithm</span><p>프로그래머스 풀이 기록<br />2026.11부터 날짜별로 자동 기록</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="title"><h2>PROJECTS</h2></div>
+    <div class="proj-grid">
+      <article class="card">
+        <span class="chip">commerce-settle</span>
+        <div class="date">2026.10 - 2026.11 (5人 팀 프로젝트 · 정산/지급 담당)</div>
+        <h3>주문·결제·환불과 판매자 정산을 잇는 커머스 MSA</h3>
+        <div class="award">내일배움캠프 최종 프로젝트 우수상</div>
+        <ul>
+          <li>지급 Worker를 고정 풀 8개로 나눠 처리량 초당 약 8건 → 55건 (추정)</li>
+          <li>Outbox 선점 쿼리에 부분 인덱스를 걸어 발행 한계 초당 350 → 400건 이상</li>
+          <li>환불과 지급이 같은 정산금을 잡지 않도록 조건부 UPDATE, 이중 반영 0건</li>
+          <li>advisory lock으로 정산 배치 단일 실행, 중단된 배치 자동 재시작</li>
+        </ul>
+        <div class="url"><a href="https://github.com/500-internal-server-error-team/commerce-settle" target="_blank" rel="noopener">github.com/500-internal-server-error-team/commerce-settle</a></div>
+        <div class="stack"><b>기술 스택</b>Spring Boot, Spring Batch, PostgreSQL, Kafka, Redis, k6, Prometheus, AWS ECS</div>
+        <button class="readme" data-open="m-settle">자세히 보기</button>
+      </article>
+
+      <article class="card">
+        <span class="chip blue">logistics-management</span>
+        <div class="date">2026.10 (6人 팀 프로젝트 · user-service, 캐시 담당)</div>
+        <h3>허브 기반 B2B 물류 배송 MSA</h3>
+        <ul>
+          <li>사용자 관리 API 6종과 내부 조회 API 구현, 테스트 커버리지 0% → 70% 이상</li>
+          <li>Redis 캐시 후보 3개를 설정으로 분리하고 k6로 측정해 채택 결정 (허브 조회 CPU 20.5% → 10.3%)</li>
+          <li>Gateway 권한 확인 캐시와 권한 변경 시 즉시 삭제, 요청당 조회 1.00 → 0.04건</li>
+        </ul>
+        <div class="url"><a href="https://github.com/logistics-group3/logistics-management" target="_blank" rel="noopener">github.com/logistics-group3/logistics-management</a></div>
+        <div class="stack"><b>기술 스택</b>Spring Cloud, QueryDSL, PostgreSQL, Redis, Caffeine, k6, Prometheus</div>
+        <button class="readme" data-open="m-logi">자세히 보기</button>
+      </article>
+
+      <article class="card">
+        <span class="chip green">group-purchase</span>
+        <div class="date">진행 중 (1人 개인 프로젝트)</div>
+        <h3>목표 인원을 채우면 성사되는 공동구매 서비스</h3>
+        <ul>
+          <li>Config Server, Eureka, Gateway를 Gradle 멀티 프로젝트로 직접 구성</li>
+          <li>서비스별 DB 계정 분리, 비밀번호는 저장소 밖에서 파일로 주입</li>
+          <li>Gateway에서 세션과 CSRF를 확인한 뒤 사용자 정보를 전달</li>
+          <li>GitHub Actions에서 Compose로 전체 서비스를 띄워 확인</li>
+        </ul>
+        <div class="url"><a href="https://github.com/y0y00700/group-purchase" target="_blank" rel="noopener">github.com/y0y00700/group-purchase</a></div>
+        <div class="stack"><b>기술 스택</b>Spring Cloud, PostgreSQL, Flyway, Docker Compose, GitHub Actions</div>
+        <button class="readme" data-open="m-gp">자세히 보기</button>
+      </article>
+
+      <article class="card">
+        <span class="chip purple">delivery</span>
+        <div class="date">2026.10 (1人 개인 프로젝트)</div>
+        <h3>사장님과 손님이 쓰는 배달 주문 API</h3>
+        <ul>
+          <li>JWT 로그인과 역할·소유권 검사로 메뉴·주문 접근 제어</li>
+          <li>ERD, API 명세, 인프라 구성도 작성</li>
+          <li>Postman CLI로 실제 서버와 DB에 요청해 실패 14건을 찾고 수정 후 재검증</li>
+          <li>AI를 어디까지 썼는지 README에 공개</li>
+        </ul>
+        <div class="url"><a href="https://github.com/y0y00700/delivery" target="_blank" rel="noopener">github.com/y0y00700/delivery</a></div>
+        <div class="stack"><b>기술 스택</b>Spring Boot, Spring Security, JPA, PostgreSQL, Postman CLI</div>
+        <button class="readme" data-open="m-dl">자세히 보기</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="title"><h2>CAREER</h2></div>
+    <div class="career">
+      <div>
+        <h3>(주) 더비소프트</h3>
+        <div class="period">2021.10 - 2026.09 (5년)</div>
+        <p class="quote">LG 그룹 계열사 웹 시스템의 고도화 개발과 운영</p>
+        <div class="roles"><span>SI / SM</span><span>Java · Spring</span><span>사원 → 선임</span></div>
+      </div>
+      <div class="works">
+        <div class="work"><h4>LG CNS · UAS 경비처리 시스템 (SaaS)</h4><div class="p">2026.02 - 2026.07</div><p>Spring, MySQL 기반 경비처리 시스템 개발</p></div>
+        <div class="work"><h4>LG전자 · 재고/자산 실사 관리 시스템 NERP 대응</h4><div class="p">2024.07 - 2025.10</div><p>Spring, OracleDB, NexaCro 기반 SI 개발</p></div>
+        <div class="work"><h4>LG전자 · 재고/자산 실사 관리 시스템 유지보수</h4><div class="p">2022.11 - 2024.06</div><p>Spring, MariaDB, Jenkins 기반 운영·유지보수</p></div>
+        <div class="work"><h4>LX세미콘 · ERP 품질 task</h4><div class="p">2022.10</div></div>
+        <div class="work"><h4>LG Innotek · 본사 통합 유지보수 (ITG, IMS)</h4><div class="p">2022.03 - 2023.09</div></div>
+        <div class="work" style="margin-bottom:0"><h4>LG Innotek · 경영관리 IMS 개선과제 고도화</h4><div class="p">2021.10 - 2022.02</div></div>
+      </div>
+    </div>
+    <div class="career">
+      <div>
+        <h3>교육</h3>
+        <div class="period">2021 - 2026</div>
+      </div>
+      <div class="works">
+        <div class="work"><h4>내일배움캠프 · AI를 활용한 백엔드 아키텍처 심화 과정</h4><div class="p">2026.10 - 2026.11 (349시간 수료)</div><p>최종 프로젝트 commerce-settle 우수상</p></div>
+        <div class="work" style="margin-bottom:0"><h4>TIS정보기술교육센터 · 자바·파이썬 응용 S/W 개발자 양성 과정</h4><div class="p">2021.03 - 2021.09</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<dialog id="m-settle">
+  <div class="m-head">
+    <div><span class="chip">commerce-settle</span><h2>커머스 주문·결제·정산 MSA</h2><div class="sub">2026.10 - 2026.11 · 5人 팀 프로젝트 · 정산/지급 담당 · 내일배움캠프 최종 프로젝트 우수상</div></div>
+    <button class="m-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="m-body">
+    <h3>어떤 프로젝트인가</h3>
+    <p>구매자가 주문하고 결제·환불하면, 그 금액이 판매자 정산과 지급까지 이어지는 커머스 서비스입니다. 기능 수보다 주문이 몰리거나 외부 PG 응답이 늦거나 사라져도 거래 상태와 금액이 맞는 데 집중했습니다.</p>
+    <div class="flow"><span>Client</span><em>→</em><span>Gateway</span><em>→</em><span>Commerce</span><span>Payment</span><span class="me">Settlement (담당)</span><em>→</em><span>finance-mock</span></div>
+    <p style="font-size:14px;color:#777">서비스 사이는 Kafka로 연결하고, Outbox/Inbox로 이벤트 전달을 보장합니다. DB는 서비스마다 따로 둡니다.</p>
+
+    <h3>맡은 일</h3>
+    <ul>
+      <li>거래별 원장과 수수료 계산, 환불금 예약과 상쇄</li>
+      <li>매일 10시 정산 배치(Spring Batch)와 지급 Worker</li>
+      <li>판매자 정산 조회 API, 운영자 재처리 API</li>
+      <li>지급 기관 역할을 하는 모의 서버(finance-mock), 부하 시험 도구</li>
+      <li>PR 26개, Settlement 테스트 46개 → 250개</li>
+    </ul>
+
+    <h3>문제를 해결한 과정</h3>
+    <div class="ts"><h4>지급이 한 줄로 밀리던 문제</h4>
+      <p><span class="k">문제</span>스레드 하나가 지급을 차례로 처리해서, 외부 금융 호출 하나가 늦으면 뒤의 지급이 모두 기다렸습니다.</p>
+      <p><span class="k">해결</span>스케줄러는 일감만 나눠 주고 실제 처리는 고정 풀 8개가 하도록 바꿨습니다. 복구용 슬롯 2개를 따로 두고, JDBC 풀도 5에서 10으로 늘렸습니다.</p>
+      <p><span class="k">결과</span>처리량 초당 약 8건 → 약 55건 (슬롯 8개 기준 추정)</p></div>
+    <div class="ts"><h4>결제가 늘면 이벤트 발행이 밀리던 문제</h4>
+      <p><span class="k">문제</span>결제가 초당 350건을 넘으면 Outbox 발행이 밀리고 회복하지 못했습니다. 실행 계획을 보니 이미 발행이 끝난 행까지 전부 읽고 있었습니다.</p>
+      <p><span class="k">해결</span>아직 발행하지 않은 행만 담는 부분 인덱스 2개를 만들고, 쿼리에 상태 조건을 넣어 그 인덱스를 타게 했습니다.</p>
+      <p><span class="k">결과</span>Seq Scan → Index Scan, 발행 한계 초당 350건 → 400건 이상</p></div>
+    <div class="ts"><h4>환불과 지급이 같은 돈을 잡는 문제</h4>
+      <p><span class="k">문제</span>같은 정산 항목에 환불 예약과 지급이 동시에 들어오면 둘 다 반영될 수 있었습니다. 같은 이벤트가 두 번 오거나 늦게 오는 경우도 처리해야 했습니다.</p>
+      <p><span class="k">해결</span>상태를 조건으로 건 UPDATE로 한쪽만 성공하게 했습니다. 환불은 원장을 지우지 않고 반대 금액을 한 줄 더 쓰는 방식으로 처리하고, 중복 요청은 Inbox에 남긴 원요청과 비교합니다.</p>
+      <p><span class="k">결과</span>동시 실행 테스트에서 이중 반영 0건, 중복 발행 0건</p></div>
+    <div class="ts"><h4>배치가 죽으면 그날 지급이 멈추던 문제</h4>
+      <p><span class="k">문제</span>정산 배치가 강제 종료되면 실행 기록이 '실행 중'으로 남아서, 같은 날짜로 다시 돌릴 수 없었습니다.</p>
+      <p><span class="k">해결</span>날짜별 PostgreSQL advisory lock을 잡고 배치를 돌립니다. 프로세스가 죽으면 잠금이 풀리므로, 잠금을 잡을 수 있으면 10분 넘게 멈춘 실행만 정리하고 이어서 재시작합니다.</p>
+      <p><span class="k">결과</span>사람이 손대지 않아도 복구, 중복 지급 0건</p></div>
+
+    <h3>아쉬운 점</h3>
+    <p>지급이 끝난 뒤의 환불은 범위에서 뺐고, Settlement까지 포함한 전체 경로 부하 시험은 하지 못했습니다. 리뷰에서 잠금 대기 시간 상한을 빠뜨린 실수가 네 번 반복돼서, 다음 작업부터는 계획 단계에서 먼저 확인하도록 체크리스트로 정리했습니다.</p>
+
+    <div class="m-links"><a href="https://github.com/500-internal-server-error-team/commerce-settle" target="_blank" rel="noopener">GitHub 저장소 →</a><a href="https://github.com/500-internal-server-error-team/commerce-settle/pulls?q=is%3Apr+author%3Ay0y00700" target="_blank" rel="noopener">내가 올린 PR →</a></div>
+  </div>
+</dialog>
+
+<dialog id="m-logi">
+  <div class="m-head">
+    <div><span class="chip blue">logistics-management</span><h2>B2B 물류 배송 MSA</h2><div class="sub">2026.10 · 6人 팀 프로젝트 · user-service, 캐시 담당</div></div>
+    <button class="m-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="m-body">
+    <h3>어떤 프로젝트인가</h3>
+    <p>전국 허브를 거쳐 업체 간 물건을 배송하는 과정을 Saga와 보상 트랜잭션으로 처리하는 마이크로서비스입니다.</p>
+    <h3>맡은 일</h3>
+    <ul><li>user-service 사용자·배송담당자 관리 API 6종, delivery용 내부 조회 API</li><li>Redis 캐시 도입 여부 측정과 결정</li><li>Gateway 권한 재확인 캐시 설계, Docker 네트워크 분리</li></ul>
+    <h3>문제를 해결한 과정</h3>
+    <div class="ts"><h4>캐시를 넣을지 말지 숫자로 정하기</h4>
+      <p><span class="k">문제</span>캐시는 근거 없이 넣으면 컨테이너와 장애 지점만 늘어납니다. 효과를 재 보기 전에는 판단할 수 없었습니다.</p>
+      <p><span class="k">해결</span>캐시 후보 3개를 설정으로 켜고 끌 수 있게 나누고, 기본값은 기존 동작 그대로 두었습니다. 컨테이너 자원을 고정하고 예열 3분, 5분씩 3회 부하를 걸어 비교한 뒤 결과를 ADR로 남겼습니다.</p>
+      <p><span class="k">결과</span>허브·경로 조회 캐시 채택: CPU 20.5% → 10.3%, p50 3.2ms → 2.3ms</p></div>
+    <div class="ts"><h4>권한을 캐시하면서도 바로 반영하기</h4>
+      <p><span class="k">문제</span>Gateway가 요청마다 user-service에 권한을 다시 물어봤습니다. 캐시하면 권한 변경이나 탈퇴가 늦게 반영되는 문제가 생깁니다.</p>
+      <p><span class="k">해결</span>Redis 캐시를 쓰되 실패하면 직접 조회로 돌아가게 했습니다. 권한 변경·탈퇴는 커밋 후 이벤트로 캐시 키를 지웁니다.</p>
+      <p><span class="k">결과</span>요청당 권한 조회 1.00건 → 0.04건, TTL을 기다리지 않고 즉시 반영</p></div>
+    <div class="m-links"><a href="https://github.com/logistics-group3/logistics-management" target="_blank" rel="noopener">GitHub 저장소 →</a></div>
+  </div>
+</dialog>
+
+<dialog id="m-gp">
+  <div class="m-head">
+    <div><span class="chip green">group-purchase</span><h2>목표 달성형 공동구매</h2><div class="sub">진행 중 · 1人 개인 프로젝트</div></div>
+    <button class="m-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="m-body">
+    <h3>왜 만들고 있나</h3>
+    <p>팀 프로젝트에서는 인프라를 나눠 맡았기 때문에, MSA 기반 설정을 혼자 처음부터 세워 보려고 시작했습니다.</p>
+    <h3>지금까지 만든 것</h3>
+    <ul>
+      <li>Config Server, Eureka, API Gateway, 공동구매 서비스, 회원 서비스를 Gradle 멀티 프로젝트로 구성</li>
+      <li>PostgreSQL에 서비스별 DB와 계정을 두고 Flyway로 관리. 비밀번호는 저장소에 두지 않고 실행할 때 파일로 넣음</li>
+      <li>회원 세션과 CSRF를 Gateway에서 확인한 뒤, 검증된 사용자 정보만 뒤쪽 서비스로 전달</li>
+      <li>GitHub Actions에서 이미지를 빌드하고 Compose로 띄워 DB 권한, 설정값, 라우팅, 인증까지 확인. 테스트 64개</li>
+    </ul>
+    <div class="m-links"><a href="https://github.com/y0y00700/group-purchase" target="_blank" rel="noopener">GitHub 저장소 →</a></div>
+  </div>
+</dialog>
+
+<dialog id="m-dl">
+  <div class="m-head">
+    <div><span class="chip purple">delivery</span><h2>미니 배달 주문 API</h2><div class="sub">2026.10 · 1人 개인 프로젝트</div></div>
+    <button class="m-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="m-body">
+    <h3>어떤 프로젝트인가</h3>
+    <p>사장님은 메뉴를 관리하고 손님은 주문하는 Spring Boot 백엔드입니다. 주문 금액과 처음 상태는 서버가 정합니다.</p>
+    <h3>한 일</h3>
+    <ul>
+      <li>Controller, Service, Repository로 계층을 나누고 요청·응답 DTO를 엔티티와 분리</li>
+      <li>JWT 로그인 후 서비스 계층에서 역할과 소유권을 확인</li>
+      <li>ERD, 테이블 명세, API 명세, 인프라 구성도 작성</li>
+    </ul>
+    <h3>테스트하면서 고친 것</h3>
+    <p>Postman CLI로 실제 서버와 Docker PostgreSQL에 39개 시나리오를 돌렸더니 14개가 실패했습니다. 숫자 검증, 생성 응답 코드, 삭제된 메뉴 처리 등을 고친 뒤 다시 돌려 실패했던 14개를 모두 통과시켰습니다.</p>
+    <h3>AI 활용 범위</h3>
+    <p>문서 작성과 테스트 작성에 AI(Codex)를 썼고, 일부 수정 코드도 AI가 작성했습니다. 어디까지가 AI 작업인지 README에 그대로 적어 두었습니다.</p>
+    <div class="m-links"><a href="https://github.com/y0y00700/delivery" target="_blank" rel="noopener">GitHub 저장소 →</a></div>
+  </div>
+</dialog>
+
+<footer>© 2026. Kwon Min Hyeok. All rights reserved. · <a href="mailto:k509626@gmail.com">k509626@gmail.com</a></footer>
+
+<script>
+  var hd = document.getElementById('hd'), hero = document.querySelector('.hero');
+  function f(){ hd.classList.toggle('solid', window.scrollY > hero.offsetHeight - 70); }
+  window.addEventListener('scroll', f); f();
+  document.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ document.getElementById(b.dataset.open).showModal(); }); });
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.querySelector('.m-close').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+  });
+</script>
+</body>
+</html>
