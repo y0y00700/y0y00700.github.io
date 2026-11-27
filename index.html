@@ -212,7 +212,8 @@
           <li>지급 Worker를 고정 풀 8개로 나눠 처리량 초당 약 8건 → 55건 (추정)</li>
           <li>Outbox 선점 쿼리에 부분 인덱스를 걸어 발행 한계 초당 350 → 400건 이상</li>
           <li>환불과 지급이 같은 정산금을 잡지 않도록 조건부 UPDATE, 이중 반영 0건</li>
-          <li>advisory lock으로 정산 배치 단일 실행, 중단된 배치 자동 재시작</li>
+          <li>advisory lock으로 정산 배치 단일 실행, 강제 종료 3회 주입에도 자동 재개·중복 지급 0건</li>
+          <li>정산 배치를 구간별로 실측(판매자 2만 명 약 3분)해 병렬화 불필요를 데이터로 결정</li>
         </ul>
         <div class="url"><a href="https://github.com/500-internal-server-error-team/commerce-settle" target="_blank" rel="noopener">github.com/500-internal-server-error-team/commerce-settle</a></div>
         <div class="stack"><b>기술 스택</b>Spring Boot, Spring Batch, PostgreSQL, Kafka, Redis, k6, Prometheus, AWS ECS</div>
@@ -335,12 +336,16 @@
     <div class="ts"><h4>배치가 죽으면 그날 지급이 멈추던 문제</h4>
       <p><span class="k">문제</span>정산 배치가 강제 종료되면 실행 기록이 '실행 중'으로 남아서, 같은 날짜로 다시 돌릴 수 없었습니다.</p>
       <p><span class="k">해결</span>날짜별 PostgreSQL advisory lock을 잡고 배치를 돌립니다. 프로세스가 죽으면 잠금이 풀리므로, 잠금을 잡을 수 있으면 10분 넘게 멈춘 실행만 정리하고 이어서 재시작합니다.</p>
-      <p><span class="k">결과</span>사람이 손대지 않아도 복구, 중복 지급 0건</p></div>
+      <p><span class="k">결과</span>진행률 10%·50%·90%에서 강제 종료(SIGKILL)한 3회 모두 사람 개입 없이 약 10분 뒤 이어서 완료, 중복·누락 지급 0건</p></div>
+    <div class="ts"><h4>정산 배치 시간이 추정뿐이던 문제 <span style="font-size:13px;font-weight:400;color:#888">· 프로젝트 이후 개인 보강</span></h4>
+      <p><span class="k">문제</span>정산 배치는 판매자 한 명씩 단일 스레드로 처리합니다. 병렬화는 부하 시험 뒤 정하기로 미뤄 뒀는데, 실제로 얼마나 걸리고 어디서 시간이 드는지 잰 적이 없었습니다.</p>
+      <p><span class="k">해결</span>판매자 한 명의 처리를 네 구간(기존 배치 확인, 상품 조회, 커머스 검증 호출, 선점·저장)으로 나눠 재는 지표를 넣었습니다. 정산 데이터를 규모별로 DB에 바로 만드는 도구로 판매자 1천~2만 명을 각 3회 측정하고, 회차마다 금액·지급 정합성 9개 항목을 검사했습니다. 외부 호출이 대부분일 거라 예상했지만, 실제로는 전체의 26~37%로 저장 구간과 비슷했습니다.</p>
+      <p><span class="k">결과</span>판매자 2만 명·27만 건 약 3분(판매자 수에 선형). 지급 지연 알람 기준 30분 대비 10배 여유라 병렬화는 도입하지 않기로 결정 (로컬 Docker 측정)</p></div>
 
     <h3>아쉬운 점</h3>
-    <p>지급이 끝난 뒤의 환불은 범위에서 뺐고, Settlement까지 포함한 전체 경로 부하 시험은 하지 못했습니다. 리뷰에서 잠금 대기 시간 상한을 빠뜨린 실수가 네 번 반복돼서, 다음 작업부터는 계획 단계에서 먼저 확인하도록 체크리스트로 정리했습니다.</p>
+    <p>지급이 끝난 뒤의 환불은 범위에서 뺐습니다. 정산 배치는 단독 측정과 강제 종료 복구까지 확인했지만, 주문 부하와 배치를 함께 돌리는 시험과 주문부터 지급까지의 전체 경로 시험은 아직 하지 못했습니다. 리뷰에서 잠금 대기 시간 상한을 빠뜨린 실수가 네 번 반복돼서, 다음 작업부터는 계획 단계에서 먼저 확인하도록 체크리스트로 정리했습니다.</p>
 
-    <div class="m-links"><a href="https://github.com/500-internal-server-error-team/commerce-settle" target="_blank" rel="noopener">GitHub 저장소 →</a><a href="https://github.com/500-internal-server-error-team/commerce-settle/pulls?q=is%3Apr+author%3Ay0y00700" target="_blank" rel="noopener">내가 올린 PR →</a></div>
+    <div class="m-links"><a href="https://github.com/500-internal-server-error-team/commerce-settle" target="_blank" rel="noopener">GitHub 저장소 →</a><a href="https://github.com/500-internal-server-error-team/commerce-settle/pulls?q=is%3Apr+author%3Ay0y00700" target="_blank" rel="noopener">내가 올린 PR →</a><a href="https://github.com/y0y00700/commerce-settle/pull/1" target="_blank" rel="noopener">개인 보강: 정산 배치 실측 →</a></div>
   </div>
 </dialog>
 
