@@ -209,7 +209,7 @@
         <h3>주문·결제·환불과 판매자 정산을 잇는 커머스 MSA</h3>
         <div class="award">내일배움캠프 최종 프로젝트 우수상</div>
         <ul>
-          <li>지급 Worker를 고정 풀 8개로 나눠 처리량 초당 약 8건 → 55건 (추정)</li>
+          <li>지급 Worker 병목(폴링 간격)을 실측으로 찾아 처리량 초당 5.8건 → 48건 (응답 100ms)</li>
           <li>Outbox 선점 쿼리에 부분 인덱스를 걸어 발행 한계 초당 350 → 400건 이상</li>
           <li>환불과 지급이 같은 정산금을 잡지 않도록 조건부 UPDATE, 이중 반영 0건</li>
           <li>advisory lock으로 정산 배치 단일 실행, 강제 종료 3회 주입에도 자동 재개·중복 지급 0건</li>
@@ -324,7 +324,11 @@
     <div class="ts"><h4>지급이 한 줄로 밀리던 문제</h4>
       <p><span class="k">문제</span>스레드 하나가 지급을 차례로 처리해서, 외부 금융 호출 하나가 늦으면 뒤의 지급이 모두 기다렸습니다.</p>
       <p><span class="k">해결</span>스케줄러는 일감만 나눠 주고 실제 처리는 고정 풀 8개가 하도록 바꿨습니다. 복구용 슬롯 2개를 따로 두고, JDBC 풀도 5에서 10으로 늘렸습니다.</p>
-      <p><span class="k">결과</span>처리량 초당 약 8건 → 약 55건 (슬롯 8개 기준 추정)</p></div>
+      <p><span class="k">결과</span>외부 호출 하나가 늦어져도 다른 지급이 기다리지 않음</p></div>
+    <div class="ts"><h4>동시 실행을 넣고도 처리량이 그대로이던 문제 <span style="font-size:13px;font-weight:400;color:#888">· 프로젝트 이후 개인 보강</span></h4>
+      <p><span class="k">문제</span>"초당 약 55건"으로 추정만 해 둔 처리량을 실측해 보니, 금융 응답이 0ms든 500ms든 초당 5.8건으로 같았습니다. 1초마다 폴링하며 빈 슬롯만 채우는 구조라, 일찍 끝난 슬롯이 다음 폴링까지 놀고 있었습니다.</p>
+      <p><span class="k">해결</span>작업을 마친 슬롯이 반납 전에 다음 작업을 바로 이어받게 바꿨습니다. 복구 작업을 먼저 받는 우선순위와 슬롯 상한(전체 8, 새 지급 6)은 그대로 두고, 실패한 슬롯은 이어받지 않게 해 재시도 횟수가 한꺼번에 소진되지 않도록 했습니다.</p>
+      <p><span class="k">결과</span>금융 응답 100ms 기준 처리량 초당 5.8건 → 48건, 중복 지급 0건 (로컬 Docker 측정)</p></div>
     <div class="ts"><h4>결제가 늘면 이벤트 발행이 밀리던 문제</h4>
       <p><span class="k">문제</span>결제가 초당 350건을 넘으면 Outbox 발행이 밀리고 회복하지 못했습니다. 실행 계획을 보니 이미 발행이 끝난 행까지 전부 읽고 있었습니다.</p>
       <p><span class="k">해결</span>아직 발행하지 않은 행만 담는 부분 인덱스 2개를 만들고, 쿼리에 상태 조건을 넣어 그 인덱스를 타게 했습니다.</p>
@@ -345,7 +349,7 @@
     <h3>아쉬운 점</h3>
     <p>지급이 끝난 뒤의 환불은 범위에서 뺐습니다. 정산 배치는 단독 측정과 강제 종료 복구까지 확인했지만, 주문 부하와 배치를 함께 돌리는 시험과 주문부터 지급까지의 전체 경로 시험은 아직 하지 못했습니다. 리뷰에서 잠금 대기 시간 상한을 빠뜨린 실수가 네 번 반복돼서, 다음 작업부터는 계획 단계에서 먼저 확인하도록 체크리스트로 정리했습니다.</p>
 
-    <div class="m-links"><a href="https://github.com/500-internal-server-error-team/commerce-settle" target="_blank" rel="noopener">GitHub 저장소 →</a><a href="https://github.com/500-internal-server-error-team/commerce-settle/pulls?q=is%3Apr+author%3Ay0y00700" target="_blank" rel="noopener">내가 올린 PR →</a><a href="https://github.com/y0y00700/commerce-settle/pull/1" target="_blank" rel="noopener">개인 보강: 정산 배치 실측 →</a></div>
+    <div class="m-links"><a href="https://github.com/500-internal-server-error-team/commerce-settle" target="_blank" rel="noopener">GitHub 저장소 →</a><a href="https://github.com/500-internal-server-error-team/commerce-settle/pulls?q=is%3Apr+author%3Ay0y00700" target="_blank" rel="noopener">내가 올린 PR →</a><a href="https://github.com/y0y00700/commerce-settle/pull/1" target="_blank" rel="noopener">개인 보강: 정산 배치 실측 →</a><a href="https://github.com/y0y00700/commerce-settle/pull/2" target="_blank" rel="noopener">개인 보강: 지급 Worker 개선 →</a></div>
   </div>
 </dialog>
 
